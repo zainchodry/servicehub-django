@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details | ServiceHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow booking-detail-card">
+        <div class="card-body">
+            <h2 class="card-title fw-bold mb-3">{{ booking.service.title }}</h2>
+
+            <p><strong>Status:</strong> 
+                <span class="badge {% if booking.status == 'confirmed' %}bg-success
+                                    {% elif booking.status == 'pending' %}bg-warning text-dark
+                                    {% else %}bg-danger{% endif %}">
+                    {{ booking.status|title }}
+                </span>
+            </p>
+
+            <p><strong>Date:</strong> {{ booking.date }}</p>
+            <p><strong>Notes:</strong> {{ booking.notes|default:"No additional notes." }}</p>
+            <p><strong>Customer:</strong> {{ booking.customer.username }}</p>
+
+            <a href="{% url 'booking_list' %}" class="btn btn-outline-primary mt-3">
+                ← Back to My Bookings
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .booking-detail-card {
+        border-radius: 18px;
+        padding: 25px;
+        max-width: 700px;
+        margin: auto;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .booking-detail-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+        color: #2575fc;
+    }
+
+    .btn-outline-primary {
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-outline-primary:hover {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+    }
+</style>
+{% endblock %}

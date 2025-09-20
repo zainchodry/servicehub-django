@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ServiceHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="dashboard-card shadow-lg">
+        <h2 class="fw-bold mb-3 text-center">Welcome, {{ user.username }} 👋</h2>
+        <p class="text-center text-muted">User type: <strong class="badge bg-primary text-uppercase">{{ user.user_type }}</strong></p>
+
+        <hr>
+
+        {% if user.user_type == "provider" %}
+            <h3 class="section-title">📌 Your Services</h3>
+            {% if services %}
+                <ul class="list-group mb-4">
+                    {% for service in services %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center service-item">
+                            <span>{{ service.title }}</span>
+                            <span class="badge bg-success">{{ service.price }} USD</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No services yet. <a href="{% url 'service_create' %}" class="btn btn-sm btn-primary">+ Add Service</a></p>
+            {% endif %}
+
+            <h3 class="section-title">📥 Incoming Bookings</h3>
+            {% if bookings %}
+                <ul class="list-group">
+                    {% for booking in bookings %}
+                        <li class="list-group-item booking-item">
+                            <strong>{{ booking.customer.username }}</strong> booked <em>{{ booking.service.title }}</em> 
+                            <span class="badge bg-info">{{ booking.status }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No bookings yet.</p>
+            {% endif %}
+
+        {% else %}
+            <h3 class="section-title">📅 Your Bookings</h3>
+            {% if bookings %}
+                <ul class="list-group">
+                    {% for booking in bookings %}
+                        <li class="list-group-item booking-item">
+                            <strong>{{ booking.service.title }}</strong>  
+                            <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No bookings yet. <a href="{% url 'service_list' %}" class="btn btn-sm btn-success">Find a Service</a></p>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 800px;
+        margin: auto;
+        transition: 0.3s ease-in-out;
+    }
+
+    .dashboard-card:hover {
+        box-shadow: 0px 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .section-title {
+        margin-top: 25px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: #333;
+        border-left: 5px solid #0d6efd;
+        padding-left: 10px;
+    }
+
+    .list-group-item {
+        border: none;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        padding: 15px;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+    .list-group-item:hover {
+        background: #e9f2ff;
+        transform: scale(1.02);
+    }
+
+    .service-item {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .booking-item {
+        font-size: 15px;
+    }
+
+    .btn-sm {
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 6px 12px;
+    }
+</style>
+{% endblock %}

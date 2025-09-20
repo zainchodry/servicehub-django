@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Service | ServiceHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow service-form-card">
+        <div class="card-body">
+            <h2 class="fw-bold mb-4 text-center">Add New Service</h2>
+            <form method="post">
+                {% csrf_token %}
+                {% for fm in form %}
+                <div class="form-group mb-3">
+                    {{ fm.label_tag }}
+                    {{ fm }}
+                    <small class="text-danger">{{ fm.errors|striptags }}</small>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">💾 Save Service</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-form-card {
+        border-radius: 18px;
+        padding: 25px;
+        max-width: 600px;
+        margin: auto;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .service-form-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        transition: 0.3s;
+        padding: 10px;
+    }
+
+    .form-control:focus {
+        border-color: #2575fc;
+        box-shadow: 0 0 8px rgba(37, 117, 252, 0.3);
+    }
+
+    .btn-primary {
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #2575fc, #6a11cb);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+    }
+</style>
+{% endblock %}

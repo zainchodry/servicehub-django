@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} | ServiceHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow service-detail-card">
+        <div class="card-body">
+            <h2 class="card-title fw-bold">{{ service.title }}</h2>
+            <p class="card-text mt-3">{{ service.description }}</p>
+
+            <p class="mt-3"><strong>Price:</strong> {{ service.price }} USD</p>
+            <p><strong>Location:</strong> {{ service.location }}</p>
+            <p><strong>Provider:</strong> {{ service.provider.username }}</p>
+
+            <a href="{% url 'service_list' %}" class="btn btn-outline-primary mt-3">
+                ← Back to Services
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-detail-card {
+        border-radius: 18px;
+        padding: 25px;
+        max-width: 700px;
+        margin: auto;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .service-detail-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+        color: #2575fc;
+    }
+
+    .btn-outline-primary {
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-outline-primary:hover {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+    }
+</style>
+{% endblock %}
